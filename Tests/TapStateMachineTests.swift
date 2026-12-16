@@ -403,16 +403,22 @@ do {
     checkTrue("tecla: ⌘A", PrimaryRules.keyMaySelect(keyCode: 0, flags: .maskCommand))
     checkTrue("tecla: ⌘⇧A não", !PrimaryRules.keyMaySelect(keyCode: 0, flags: [.maskCommand, .maskShift]))
 
-    checkTrue("alvo: campo de texto", PrimaryRules.isTextTarget(role: "AXTextField", selectedRangeSettable: false))
-    checkTrue("alvo: Terminal (AXTextArea)", PrimaryRules.isTextTarget(role: "AXTextArea", selectedRangeSettable: false))
-    checkTrue("alvo: link não", !PrimaryRules.isTextTarget(role: "AXLink", selectedRangeSettable: false))
-    checkTrue("alvo: página web não, mesmo configurável",
-              !PrimaryRules.isTextTarget(role: "AXWebArea", selectedRangeSettable: true))
-    checkTrue("alvo: grupo editável", PrimaryRules.isTextTarget(role: "AXGroup", selectedRangeSettable: true))
+    func alvo(_ role: String?, settable: Bool = false, web: Bool = false) -> Bool {
+        PrimaryRules.isTextTarget(role: role, selectedRangeSettable: settable, insideWebArea: web)
+    }
+    checkTrue("alvo: campo de texto", alvo("AXTextField"))
+    checkTrue("alvo: Terminal (AXTextArea)", alvo("AXTextArea"))
+    checkTrue("alvo: link não", !alvo("AXLink", settable: true, web: true))
+    checkTrue("alvo: página web não, mesmo configurável", !alvo("AXWebArea", settable: true, web: true))
+    checkTrue("alvo: grupo editável na página", alvo("AXGroup", settable: true, web: true))
+    checkTrue("alvo: grupo editável fora da página não", !alvo("AXGroup", settable: true, web: false))
+    checkTrue("alvo: grupo não editável não", !alvo("AXGroup", settable: false, web: true))
+    checkTrue("alvo: sem papel, editável na página", alvo(nil, settable: true, web: true))
+    checkTrue("alvo: aba do Chrome não", !alvo("AXRadioButton", settable: true, web: false))
+    checkTrue("alvo: botão configurável não", !alvo("AXButton", settable: true, web: true))
     checkTrue("app nativo: iTerm2", PrimaryRules.hasNativeMiddlePaste(bundleID: "com.googlecode.iterm2"))
     checkTrue("app nativo: Terminal não", !PrimaryRules.hasNativeMiddlePaste(bundleID: "com.apple.Terminal"))
     checkTrue("app nativo: sem bundle não", !PrimaryRules.hasNativeMiddlePaste(bundleID: nil))
-    checkTrue("alvo: botão não", !PrimaryRules.isTextTarget(role: "AXButton", selectedRangeSettable: false))
 }
 
 print("\(passed) ok, \(failures) falha(s)")

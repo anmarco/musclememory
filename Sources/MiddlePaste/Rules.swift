@@ -50,15 +50,23 @@ public enum PrimaryRules {
     /// Papéis de acessibilidade que aceitam texto colado.
     static let textRoles: Set<String> = ["AXTextField", "AXTextArea", "AXComboBox", "AXSearchField"]
 
-    /// Papéis que nunca são alvo, mesmo com a seleção configurável (página web,
-    /// texto fixo, link): ali o clique do meio segue para o app.
-    static let nonTextRoles: Set<String> = ["AXWebArea", "AXStaticText", "AXLink", "AXImage"]
+    /// Papéis genéricos, que só são editor quando a seleção é configurável
+    /// (ex.: `AXGroup` com contenteditable numa página web).
+    static let genericRoles: Set<String> = ["AXGroup", "AXUnknown"]
 
-    /// O elemento sob o cursor aceita texto? `selectedRangeSettable` cobre
-    /// editores com papel genérico (ex.: `AXGroup` com contenteditable).
-    public static func isTextTarget(role: String?, selectedRangeSettable: Bool) -> Bool {
+    /// O papel é genérico (ou ausente)? Só esses precisam saber se estão numa página web.
+    public static func isGenericRole(_ role: String?) -> Bool {
+        guard let role else { return true }
+        return genericRoles.contains(role)
+    }
+
+    /// O elemento sob o cursor aceita texto? Papéis de texto sempre; papéis
+    /// genéricos só com a seleção configurável e dentro de uma página web.
+    /// Todo o resto (abas, botões, links…) deixa o clique do meio seguir para
+    /// o app: a UI do Chrome, com a Acessibilidade ligada, diz que a seleção é
+    /// configurável até nas abas.
+    public static func isTextTarget(role: String?, selectedRangeSettable: Bool, insideWebArea: Bool) -> Bool {
         if let role, textRoles.contains(role) { return true }
-        if let role, nonTextRoles.contains(role) { return false }
-        return selectedRangeSettable
+        return isGenericRole(role) && selectedRangeSettable && insideWebArea
     }
 }

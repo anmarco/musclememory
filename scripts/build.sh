@@ -70,6 +70,13 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 "${SWIFTC[@]}" -parse-as-library -lTouchEngine -lSystemSettings -lMiddlePaste "$OBJ/CMultitouch.o" \
   Sources/MuscleMemory/*.swift -o "$APP/Contents/MacOS/MuscleMemory"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
+# O CI de release injeta a versão da tag (MM_VERSION) e o número do build (MM_BUILD).
+if [[ -n "${MM_VERSION:-}" ]]; then
+  plutil -replace CFBundleShortVersionString -string "$MM_VERSION" "$APP/Contents/Info.plist"
+fi
+if [[ -n "${MM_BUILD:-}" ]]; then
+  plutil -replace CFBundleVersion -string "$MM_BUILD" "$APP/Contents/Info.plist"
+fi
 cp -R Resources/*.lproj "$APP/Contents/Resources/"
 
 # Assina com um certificado local estável (scripts/make-signing-cert.sh) para o

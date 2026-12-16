@@ -56,6 +56,18 @@ Ideas for other habits, each as a module you can turn on and off:
 - cedilla (ç) with `'` + `c` on US International
 - Alt-Tab across all windows and swapping modifier keys (worth checking [AltTab](https://github.com/lwouis/alt-tab-macos) and Karabiner-Elements first)
 
+## Install
+
+Download `MuscleMemory-X.Y.Z-arm64.zip` from [Releases](https://github.com/anmarco/musclememory/releases) (Apple Silicon, macOS 14+), unzip it and move the app to `/Applications`.
+
+The app is not notarized by Apple (ad-hoc signature), so macOS blocks it on first launch. Remove the quarantine flag:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/MuscleMemory.app
+```
+
+Since the signature changes with every release, macOS asks for the **Accessibility** permission again after each update: remove the old entry in System Settings › Privacy & Security › Accessibility and add it again.
+
 ## Build
 
 Only needs the Command Line Tools. No SwiftPM or Xcode.
@@ -72,6 +84,16 @@ On first launch the assistant opens by itself. Grant **Accessibility** permissio
 To see what the engine decides: `/usr/bin/log stream --predicate 'subsystem == "io.github.anmarco.musclememory"'` (the full path matters in zsh, where `log` is a builtin). In "Debug Touches", each contact is drawn in the color of its classification (finger, thumb, resting, palm).
 
 `build/mtspike` prints raw touches, for diagnostics. With `--engine`, it runs the engine in the terminal.
+
+## Contributing
+
+`main` only takes changes through pull requests, and the CI (build, tests and translation check) must pass. To publish a release, tag a commit on `main`:
+
+```sh
+git tag v0.2.0 && git push origin v0.2.0
+```
+
+The release workflow builds the app with that version, and publishes the zip and its SHA-256 on the Releases page.
 
 ## Structure
 

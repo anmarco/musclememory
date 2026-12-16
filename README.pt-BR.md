@@ -60,11 +60,11 @@ Ideias de outros costumes, cada um como um módulo que dá para ligar e desligar
 
 1. Baixe o `MuscleMemory-X.Y.Z.dmg` em [Releases](https://github.com/anmarco/musclememory/releases). É um só para Apple Silicon e Intel; pede macOS 14+.
 2. Abra o DMG e arraste o MuscleMemory para a pasta Aplicativos.
-3. Abra o app. Na primeira vez o macOS avisa que não consegue verificar o desenvolvedor, porque o app ainda não é notarizado pela Apple (o código é aberto e dá para compilar você mesmo, veja abaixo). Para liberar:
-   - **macOS 15 ou mais novo:** feche o aviso, vá em Ajustes do Sistema › Privacidade e Segurança, role até o fim e clique em **Abrir Mesmo Assim**.
-   - **macOS 14:** clique com o botão direito no app em Aplicativos › **Abrir** › **Abrir**.
+3. Abra o app. Na primeira vez o macOS mostra **“O Item MuscleMemory Não Foi Aberto”** (“A Apple não pôde verificar se o item MuscleMemory está livre de algum malware…”). Isso acontece porque o app ainda não é notarizado pela Apple; o código é aberto e dá para compilar você mesmo (veja abaixo). **Não clique em “Mover para o Lixo”.** Para liberar:
+   - **macOS 15 ou mais novo:** clique em **OK**, vá em Ajustes do Sistema › Privacidade e Segurança, role até o fim e, ao lado do aviso sobre o MuscleMemory, clique em **Abrir Mesmo Assim**. Confirme com a senha ou o Touch ID.
+   - **macOS 14:** clique em **Cancelar**, depois clique com o botão direito no app em Aplicativos › **Abrir** › **Abrir**.
 
-Isso só é necessário uma vez por versão baixada. A permissão de **Acessibilidade** é mantida entre atualizações. Quem vem da 0.1.x precisa remover a entrada antiga em Ajustes do Sistema › Privacidade e Segurança › Acessibilidade e adicionar de novo uma última vez.
+Isso só é necessário uma vez por versão baixada. A permissão de **Acessibilidade** é mantida entre atualizações a partir da 0.1.3. Quem vem da 0.1.2 ou anterior precisa remover a entrada antiga em Ajustes do Sistema › Privacidade e Segurança › Acessibilidade e adicionar de novo uma última vez.
 
 ## Build
 

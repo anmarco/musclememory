@@ -4,15 +4,13 @@
 
 Linux habits on the Mac, for people who switched systems but not muscle memory.
 
-A free, open source menu bar app. Every behavior is opinionated: it follows the defaults of where you came from, without dozens of knobs, and the app makes sure it doesn't fight macOS.
-
-> The app's interface is currently in Portuguese only. UI labels below are translated, with the original in parentheses.
+A free, open source menu bar app. Every behavior is opinionated: it follows the defaults of where you came from, without dozens of knobs, and the app makes sure it doesn't fight macOS. The interface follows the system language: Portuguese or English.
 
 ## libinput-style trackpad
 
 The first module makes the Mac trackpad behave like Linux (libinput). It:
 
-1. **Adjusts macOS itself** through a setup assistant: turns off the native gestures that conflict and offers useful options for people coming from Linux. Includes "Revert everything" (*Reverter tudo*).
+1. **Adjusts macOS itself** through a setup assistant: turns off the native gestures that conflict and offers useful options for people coming from Linux. Includes "Revert Everything".
 2. **Implements libinput-style taps** by reading the trackpad directly through MultitouchSupport.framework:
 
 | Gesture | Result |
@@ -41,7 +39,7 @@ To avoid fighting macOS:
 
 ## Middle-click paste
 
-Like X11's primary selection: selecting text (dragging, double or triple click, Shift + arrows or ⌘A) keeps it in a selection separate from the clipboard, and the middle button (or a three-finger tap) pastes it into the text field under the pointer. Turn it on and off in Settings (*Ajustes*); it's on by default, as in GNOME.
+Like X11's primary selection: selecting text (dragging, double or triple click, Shift + arrows or ⌘A) keeps it in a selection separate from the clipboard, and the middle button (or a three-finger tap) pastes it into the text field under the pointer. Turn it on and off in Settings; it's on by default, as in GNOME.
 
 - The selection is read through Accessibility, without ⌘C: selecting never touches the macOS clipboard. Apps that don't report their selection to macOS (such as VS Code) don't feed the primary selection.
 - Outside text fields (links, tabs) the middle click goes through to the app as usual.
@@ -65,13 +63,13 @@ Only needs the Command Line Tools. No SwiftPM or Xcode.
 ```sh
 scripts/make-signing-cert.sh   # once: local certificate to sign the app
 scripts/build.sh               # builds into build/ (use "release" to optimize)
-scripts/build.sh test          # runs the state machine tests
+scripts/build.sh test          # runs the tests and checks translations
 open build/MuscleMemory.app
 ```
 
-On first launch the assistant opens by itself. Grant **Accessibility** permission, click **Fix conflicts** (*Corrigir conflitos*) and log out once, so macOS's "Tap to click" turns off for good.
+On first launch the assistant opens by itself. Grant **Accessibility** permission, click **Fix Conflicts** and log out once, so macOS's "Tap to click" turns off for good.
 
-To see what the engine decides: `log stream --predicate 'subsystem == "io.github.anmarco.musclememory"'`. In "Debug touches" (*Depurar toques*), each contact is drawn in the color of its classification (finger, thumb, resting, palm).
+To see what the engine decides: `/usr/bin/log stream --predicate 'subsystem == "io.github.anmarco.musclememory"'` (the full path matters in zsh, where `log` is a builtin). In "Debug Touches", each contact is drawn in the color of its classification (finger, thumb, resting, palm).
 
 `build/mtspike` prints raw touches, for diagnostics. With `--engine`, it runs the engine in the terminal.
 
@@ -82,6 +80,7 @@ To see what the engine decides: `log stream --predicate 'subsystem == "io.github
 - `Sources/MiddlePaste`: middle-click paste (primary selection).
 - `Sources/SystemSettings`: system settings used by the assistant.
 - `Sources/MuscleMemory`: SwiftUI menu bar app.
+- `Resources/*.lproj`: translations. UI strings in the code are in Portuguese and serve as keys; `scripts/check-strings.py` makes sure each one has an English translation.
 - `Tests/`: state machine cases.
 
 **Warning:** MultitouchSupport is private. A macOS update may break touch reading; that part is isolated in `MultitouchBridge.swift`.

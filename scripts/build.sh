@@ -56,6 +56,7 @@ echo "→ run-tests"
 
 if [[ "$MODE" == "test" ]]; then
   "$OUT/run-tests"
+  python3 scripts/check-strings.py
   exit $?
 fi
 
@@ -69,6 +70,7 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 "${SWIFTC[@]}" -parse-as-library -lTouchEngine -lSystemSettings -lMiddlePaste "$OBJ/CMultitouch.o" \
   Sources/MuscleMemory/*.swift -o "$APP/Contents/MacOS/MuscleMemory"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
+cp -R Resources/*.lproj "$APP/Contents/Resources/"
 
 # Assina com um certificado local estável (scripts/make-signing-cert.sh) para o
 # macOS não esquecer a permissão de Acessibilidade a cada build. Sem ele, usa

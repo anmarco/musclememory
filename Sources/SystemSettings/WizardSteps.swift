@@ -44,8 +44,8 @@ public enum TrackpadSettings {
     public static let all: [TrackpadSetting] = [
         TrackpadSetting(
             id: "tapToClick",
-            title: "“Tocar para clicar” do macOS",
-            detail: "O MuscleMemory faz o toque para clicar no estilo Linux. Com o do macOS ligado junto, cada toque vira dois cliques e o toque-e-arrasta falha.",
+            title: String(localized: "“Tocar para clicar” do macOS"),
+            detail: String(localized: "O MuscleMemory faz o toque para clicar no estilo Linux. Com o do macOS ligado junto, cada toque vira dois cliques e o toque-e-arrasta falha."),
             importance: .required, recommended: false, fallback: false,
             keys: both("Clicking") + [
                 PrefKey(nil, "com.apple.mouse.tapBehavior", host: .current, .int(on: 1)),
@@ -54,8 +54,8 @@ public enum TrackpadSettings {
         ),
         TrackpadSetting(
             id: "threeFingerTap",
-            title: "Pesquisar com toque de 3 dedos",
-            detail: "O toque com 3 dedos é um clique do MuscleMemory, então o “Pesquisar e detectores de dados” sai desse gesto.",
+            title: String(localized: "Pesquisar com toque de 3 dedos"),
+            detail: String(localized: "O toque com 3 dedos é um clique do MuscleMemory, então o “Pesquisar e detectores de dados” sai desse gesto."),
             importance: .required, recommended: false, fallback: false,
             keys: both("TrackpadThreeFingerTapGesture", .int(on: 2)) + [
                 PrefKey(nil, "com.apple.trackpad.threeFingerTapGesture", host: .current, .int(on: 2)),
@@ -63,8 +63,8 @@ public enum TrackpadSettings {
         ),
         TrackpadSetting(
             id: "nativeDragging",
-            title: "Arrastar com 3 dedos / arrasto da Acessibilidade",
-            detail: "O MuscleMemory faz o toque-e-arrasta. Os arrastos nativos disputam os mesmos toques e deixam o botão preso.",
+            title: String(localized: "Arrastar com 3 dedos / arrasto da Acessibilidade"),
+            detail: String(localized: "O MuscleMemory faz o toque-e-arrasta. Os arrastos nativos disputam os mesmos toques e deixam o botão preso."),
             importance: .required, recommended: false, fallback: false,
             keys: both("TrackpadThreeFingerDrag") + both("Dragging") + both("DragLock") + [
                 PrefKey(nil, "com.apple.trackpad.threeFingerDragGesture", host: .current),
@@ -72,8 +72,8 @@ public enum TrackpadSettings {
         ),
         TrackpadSetting(
             id: "smartZoom",
-            title: "Smart Zoom (toque duplo com 2 dedos)",
-            detail: "Dois cliques direitos seguidos (toque com 2 dedos, duas vezes) disparariam o zoom.",
+            title: String(localized: "Smart Zoom (toque duplo com 2 dedos)"),
+            detail: String(localized: "Dois cliques direitos seguidos (toque com 2 dedos, duas vezes) disparariam o zoom."),
             importance: .required, recommended: false, fallback: true,
             keys: both("TrackpadTwoFingerDoubleTapGesture", .int(on: 1)) + [
                 PrefKey(nil, "com.apple.trackpad.twoFingerDoubleTapGesture", host: .current, .int(on: 1)),
@@ -81,8 +81,8 @@ public enum TrackpadSettings {
         ),
         TrackpadSetting(
             id: "secondaryClick",
-            title: "Apertar com 2 dedos = clique direito",
-            detail: "Igual ao “clickfinger” do Linux: apertar o trackpad com 2 dedos abre o menu de contexto.",
+            title: String(localized: "Apertar com 2 dedos = clique direito"),
+            detail: String(localized: "Igual ao “clickfinger” do Linux: apertar o trackpad com 2 dedos abre o menu de contexto."),
             importance: .recommended, recommended: true, fallback: true,
             keys: both("TrackpadRightClick") + [
                 PrefKey(nil, "com.apple.trackpad.enableSecondaryClick", host: .current),
@@ -90,8 +90,8 @@ public enum TrackpadSettings {
         ),
         TrackpadSetting(
             id: "forceClick",
-            title: "Desligar o Force Click",
-            detail: "Apertar com mais força abre “Pesquisar” ou a pré-visualização. Isso não existe no Linux e dispara sem querer quando você clica firme.",
+            title: String(localized: "Desligar o Force Click"),
+            detail: String(localized: "Apertar com mais força abre “Pesquisar” ou a pré-visualização. Isso não existe no Linux e dispara sem querer quando você clica firme."),
             importance: .recommended, recommended: false, fallback: true,
             keys: [PrefKey(nil, "com.apple.trackpad.forceClick")] + both("ForceSuppressed", .inverted)
         ),

@@ -4,7 +4,7 @@
 
 Os costumes do Linux no Mac, para quem trocou de sistema mas não de memória muscular.
 
-É um app de barra de menu, gratuito e open source. Cada comportamento é opinado: segue o padrão de onde você veio, sem dezenas de ajustes, e o app cuida para não brigar com o macOS.
+É um app de barra de menu, gratuito e open source. Cada comportamento é opinado: segue o padrão de onde você veio, sem dezenas de ajustes, e o app cuida para não brigar com o macOS. A interface segue o idioma do sistema: português ou inglês.
 
 ## Trackpad estilo libinput
 
@@ -63,13 +63,13 @@ Precisa só dos Command Line Tools. Não usa SwiftPM nem Xcode.
 ```sh
 scripts/make-signing-cert.sh   # uma vez: certificado local para assinar o app
 scripts/build.sh               # compila em build/ (use "release" para otimizar)
-scripts/build.sh test          # roda os testes da máquina de estados
+scripts/build.sh test          # roda os testes e confere as traduções
 open build/MuscleMemory.app
 ```
 
 Na primeira execução o assistente abre sozinho. Dê a permissão de **Acessibilidade**, clique em **Corrigir conflitos** e encerre a sessão uma vez, para o “Tocar para clicar” do macOS desligar de vez.
 
-Para ver o que o engine decide: `log stream --predicate 'subsystem == "io.github.anmarco.musclememory"'`. Em “Depurar toques”, cada contato aparece com a cor da classificação (dedo, polegar, apoiado, palma).
+Para ver o que o engine decide: `/usr/bin/log stream --predicate 'subsystem == "io.github.anmarco.musclememory"'` (o caminho completo importa no zsh, onde `log` é um comando embutido). Em “Depurar toques”, cada contato aparece com a cor da classificação (dedo, polegar, apoiado, palma).
 
 `build/mtspike` imprime os toques brutos, para diagnóstico. Com `--engine`, roda o engine no terminal.
 
@@ -80,6 +80,7 @@ Para ver o que o engine decide: `log stream --predicate 'subsystem == "io.github
 - `Sources/MiddlePaste`: colar com o botão do meio (seleção primária).
 - `Sources/SystemSettings`: ajustes do sistema usados pelo assistente.
 - `Sources/MuscleMemory`: app SwiftUI de barra de menu.
+- `Resources/*.lproj`: traduções. Os textos da interface ficam em português no código e servem de chave; `scripts/check-strings.py` confere que cada um tem tradução em inglês.
 - `Tests/`: casos da máquina de estados.
 
 **Aviso:** o MultitouchSupport é privado. Um update do macOS pode quebrar a leitura dos toques; essa parte fica isolada em `MultitouchBridge.swift`.

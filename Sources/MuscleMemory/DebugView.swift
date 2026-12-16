@@ -62,11 +62,11 @@ struct DebugView: View {
 
     private static func name(_ k: ContactKind) -> String {
         switch k {
-        case .finger: return "dedo"
-        case .thumb: return "polegar"
-        case .resting: return "apoiado"
-        case .edge: return "palma (borda)"
-        case .palm: return "palma (tamanho)"
+        case .finger: return String(localized: "dedo")
+        case .thumb: return String(localized: "polegar")
+        case .resting: return String(localized: "apoiado")
+        case .edge: return String(localized: "palma (borda)")
+        case .palm: return String(localized: "palma (tamanho)")
         }
     }
 
@@ -79,9 +79,9 @@ struct DebugView: View {
 
     private func name(_ b: MouseButton) -> String {
         switch b {
-        case .left: return "esquerdo"
-        case .right: return "direito"
-        case .middle: return "meio"
+        case .left: return String(localized: "esquerdo")
+        case .right: return String(localized: "direito")
+        case .middle: return String(localized: "meio")
         }
     }
 }

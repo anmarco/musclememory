@@ -112,18 +112,18 @@ final class AppState: ObservableObject {
             pushConfig()
             switch engine.start() {
             case .started:
-                statusMessage = "Ativo"
+                statusMessage = String(localized: "Ativo")
             case .needsAccessibility:
-                statusMessage = "Falta a permissão de Acessibilidade"
+                statusMessage = String(localized: "Falta a permissão de Acessibilidade")
                 watchForPermission()
             case .failed(let msg):
                 statusMessage = msg
             }
         } else if !enabled && engine.isRunning {
             engine.stop()
-            statusMessage = "Desligado"
+            statusMessage = String(localized: "Desligado")
         } else if !enabled {
-            statusMessage = "Desligado"
+            statusMessage = String(localized: "Desligado")
         }
         engineRunning = engine.isRunning
         syncMiddlePaste()
@@ -203,7 +203,7 @@ final class AppState: ObservableObject {
             do {
                 if newValue { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
             } catch {
-                statusMessage = "Não consegui mudar o início automático: \(error.localizedDescription)"
+                statusMessage = String(localized: "Não consegui mudar o início automático: \(error.localizedDescription)")
             }
             objectWillChange.send()
         }

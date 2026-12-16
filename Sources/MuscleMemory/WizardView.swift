@@ -154,9 +154,9 @@ struct WizardView: View {
         desired = Dictionary(uniqueKeysWithValues: recommended.map { ($0.id, $0.recommended) })
     }
 
-    private func step<Content: View>(_ n: Int, _ title: String, @ViewBuilder content: () -> Content) -> some View {
+    private func step<Content: View>(_ n: Int, _ title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("\(n). \(title)").font(.title3.bold())
+            (Text(verbatim: "\(n). ") + Text(title)).font(.title3.bold())
             content()
         }
         .frame(maxWidth: .infinity, alignment: .leading)

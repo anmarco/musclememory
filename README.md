@@ -60,11 +60,11 @@ Ideas for other habits, each as a module you can turn on and off:
 
 1. Download `MuscleMemory-X.Y.Z.dmg` from [Releases](https://github.com/anmarco/musclememory/releases). One file for both Apple Silicon and Intel; needs macOS 14+.
 2. Open the DMG and drag MuscleMemory into the Applications folder.
-3. Open the app. The first time, macOS warns that it can't verify the developer, because the app isn't notarized by Apple yet (the code is open and you can build it yourself, see below). To allow it:
-   - **macOS 15 or later:** dismiss the warning, go to System Settings › Privacy & Security, scroll to the bottom and click **Open Anyway**.
-   - **macOS 14:** right-click the app in Applications › **Open** › **Open**.
+3. Open the app. The first time, macOS shows **“MuscleMemory” Not Opened** (“Apple could not verify “MuscleMemory” is free of malware…”). This happens because the app isn't notarized by Apple yet; the code is open and you can build it yourself (see below). **Don't click “Move to Trash”.** To allow it:
+   - **macOS 15 or later:** click **Done**, go to System Settings › Privacy & Security, scroll to the bottom and, next to the message about MuscleMemory, click **Open Anyway**. Confirm with your password or Touch ID.
+   - **macOS 14:** click **Cancel**, then right-click the app in Applications › **Open** › **Open**.
 
-This is only needed once per downloaded version. The **Accessibility** permission is kept across updates. If you're coming from 0.1.x, remove the old entry in System Settings › Privacy & Security › Accessibility and add it again one last time.
+This is only needed once per downloaded version. The **Accessibility** permission is kept across updates starting with 0.1.3. If you're coming from 0.1.2 or earlier, remove the old entry in System Settings › Privacy & Security › Accessibility and add it again one last time.
 
 ## Build
 

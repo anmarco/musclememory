@@ -242,19 +242,35 @@ public final class MiddlePaste: @unchecked Sendable {
            PrimaryRules.hasNativeMiddlePaste(bundleID: NSRunningApplication(processIdentifier: pid)?.bundleIdentifier) {
             return false
         }
+        let role = string(hit, kAXRoleAttribute)
         var settable = DarwinBoolean(false)
-        AXUIElementIsAttributeSettable(hit, kAXSelectedTextRangeAttribute as CFString, &settable)
-        if PrimaryRules.isTextTarget(role: string(hit, kAXRoleAttribute), selectedRangeSettable: settable.boolValue) {
+        var insideWebArea = false
+        if PrimaryRules.isGenericRole(role) {
+            AXUIElementIsAttributeSettable(hit, kAXSelectedTextRangeAttribute as CFString, &settable)
+            if settable.boolValue { insideWebArea = isInsideWebArea(hit) }
+        }
+        if PrimaryRules.isTextTarget(role: role, selectedRangeSettable: settable.boolValue, insideWebArea: insideWebArea) {
             return true
         }
         // O ponto pode cair num filho do campo (ex.: linha de texto dentro dele).
         var current = hit
         for _ in 0..<3 {
             guard let parent = element(current, kAXParentAttribute) else { break }
-            if PrimaryRules.isTextTarget(role: string(parent, kAXRoleAttribute), selectedRangeSettable: false) {
+            if PrimaryRules.isTextTarget(role: string(parent, kAXRoleAttribute), selectedRangeSettable: false, insideWebArea: false) {
                 return true
             }
             current = parent
+        }
+        return false
+    }
+
+    /// O elemento está no conteúdo de uma página web (e não na UI do navegador)?
+    private func isInsideWebArea(_ el: AXUIElement) -> Bool {
+        var current: AXUIElement? = el
+        for _ in 0..<12 {
+            guard let c = current else { return false }
+            if string(c, kAXRoleAttribute) == "AXWebArea" { return true }
+            current = element(c, kAXParentAttribute)
         }
         return false
     }

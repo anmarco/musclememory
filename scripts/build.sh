@@ -87,10 +87,13 @@ cp -R Resources/*.lproj "$APP/Contents/Resources/"
 # macOS não esquecer a permissão de Acessibilidade a cada build. Sem ele, usa
 # assinatura ad-hoc (vai pedir a permissão de novo depois de cada build).
 # Aceita também o certificado do nome antigo do projeto (BetterTouchPad).
-IDENTITY=""
-for name in "MuscleMemory Local Signing" "BetterTouchPad Local Signing"; do
-  if security find-identity -p codesigning | grep -q "$name"; then IDENTITY="$name"; break; fi
-done
+# MM_SIGN_IDENTITY força uma identidade (o CI de release usa a dele).
+IDENTITY="${MM_SIGN_IDENTITY:-}"
+if [[ -z "$IDENTITY" ]]; then
+  for name in "MuscleMemory Local Signing" "BetterTouchPad Local Signing"; do
+    if security find-identity -p codesigning | grep -q "$name"; then IDENTITY="$name"; break; fi
+  done
+fi
 if [[ -n "$IDENTITY" ]]; then
   codesign --force --deep --options runtime --sign "$IDENTITY" "$APP"
 else

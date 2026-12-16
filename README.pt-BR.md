@@ -58,15 +58,13 @@ Ideias de outros costumes, cada um como um módulo que dá para ligar e desligar
 
 ## Instalação
 
-Baixe em [Releases](https://github.com/anmarco/musclememory/releases) o `MuscleMemory-X.Y.Z-arm64.zip` (Apple Silicon) ou o `MuscleMemory-X.Y.Z-x86_64.zip` (Intel); os dois pedem macOS 14+. Descompacte e mova o app para `/Applications`.
+1. Baixe o `MuscleMemory-X.Y.Z.dmg` em [Releases](https://github.com/anmarco/musclememory/releases). É um só para Apple Silicon e Intel; pede macOS 14+.
+2. Abra o DMG e arraste o MuscleMemory para a pasta Aplicativos.
+3. Abra o app. Na primeira vez o macOS avisa que não consegue verificar o desenvolvedor, porque o app ainda não é notarizado pela Apple (o código é aberto e dá para compilar você mesmo, veja abaixo). Para liberar:
+   - **macOS 15 ou mais novo:** feche o aviso, vá em Ajustes do Sistema › Privacidade e Segurança, role até o fim e clique em **Abrir Mesmo Assim**.
+   - **macOS 14:** clique com o botão direito no app em Aplicativos › **Abrir** › **Abrir**.
 
-O app não é notarizado pela Apple (assinatura ad-hoc), então o macOS o bloqueia na primeira vez. Tire a marca de quarentena:
-
-```sh
-xattr -dr com.apple.quarantine /Applications/MuscleMemory.app
-```
-
-Como a assinatura muda a cada release, o macOS pede a permissão de **Acessibilidade** de novo depois de cada atualização: remova a entrada antiga em Ajustes do Sistema › Privacidade e Segurança › Acessibilidade e adicione de novo.
+Isso só é necessário uma vez por versão baixada. A permissão de **Acessibilidade** é mantida entre atualizações. Quem vem da 0.1.x precisa remover a entrada antiga em Ajustes do Sistema › Privacidade e Segurança › Acessibilidade e adicionar de novo uma última vez.
 
 ## Build
 
@@ -94,7 +92,9 @@ A `main` só recebe mudanças por pull request, e o CI (build, testes e conferê
 git tag v0.2.0 && git push origin v0.2.0
 ```
 
-O workflow de release compila o app com essa versão e publica os zips (Apple Silicon e Intel) e seus SHA-256 na página de Releases.
+O workflow de release roda os testes, compila o app universal (Apple Silicon e Intel) com essa versão, assina e publica o DMG e seu SHA-256 na página de Releases (`scripts/package.sh` faz o empacotamento).
+
+A assinatura usa um certificado fixo, para o macOS manter a permissão de Acessibilidade entre versões. Ele fica nos secrets `MM_SIGNING_P12` e `MM_SIGNING_P12_PASSWORD`, criados uma vez com `scripts/make-release-cert.sh`. Com um certificado Developer ID nesses secrets e mais `MM_NOTARY_KEY` (chave `.p8` da App Store Connect API em base64), `MM_NOTARY_KEY_ID` e `MM_NOTARY_ISSUER`, o DMG também é notarizado e abre sem aviso.
 
 ## Estrutura
 

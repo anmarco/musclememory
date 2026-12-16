@@ -58,15 +58,13 @@ Ideas for other habits, each as a module you can turn on and off:
 
 ## Install
 
-Download from [Releases](https://github.com/anmarco/musclememory/releases) `MuscleMemory-X.Y.Z-arm64.zip` (Apple Silicon) or `MuscleMemory-X.Y.Z-x86_64.zip` (Intel); both need macOS 14+. Unzip it and move the app to `/Applications`.
+1. Download `MuscleMemory-X.Y.Z.dmg` from [Releases](https://github.com/anmarco/musclememory/releases). One file for both Apple Silicon and Intel; needs macOS 14+.
+2. Open the DMG and drag MuscleMemory into the Applications folder.
+3. Open the app. The first time, macOS warns that it can't verify the developer, because the app isn't notarized by Apple yet (the code is open and you can build it yourself, see below). To allow it:
+   - **macOS 15 or later:** dismiss the warning, go to System Settings › Privacy & Security, scroll to the bottom and click **Open Anyway**.
+   - **macOS 14:** right-click the app in Applications › **Open** › **Open**.
 
-The app is not notarized by Apple (ad-hoc signature), so macOS blocks it on first launch. Remove the quarantine flag:
-
-```sh
-xattr -dr com.apple.quarantine /Applications/MuscleMemory.app
-```
-
-Since the signature changes with every release, macOS asks for the **Accessibility** permission again after each update: remove the old entry in System Settings › Privacy & Security › Accessibility and add it again.
+This is only needed once per downloaded version. The **Accessibility** permission is kept across updates. If you're coming from 0.1.x, remove the old entry in System Settings › Privacy & Security › Accessibility and add it again one last time.
 
 ## Build
 
@@ -94,7 +92,9 @@ To see what the engine decides: `/usr/bin/log stream --predicate 'subsystem == "
 git tag v0.2.0 && git push origin v0.2.0
 ```
 
-The release workflow builds the app with that version, and publishes the zips (Apple Silicon and Intel) and their SHA-256 on the Releases page.
+The release workflow runs the tests, builds the universal app (Apple Silicon and Intel) with that version, signs it, and publishes the DMG and its SHA-256 on the Releases page (`scripts/package.sh` does the packaging).
+
+Signing uses a fixed certificate, so macOS keeps the Accessibility permission across versions. It lives in the `MM_SIGNING_P12` and `MM_SIGNING_P12_PASSWORD` secrets, created once with `scripts/make-release-cert.sh`. With a Developer ID certificate in those secrets, plus `MM_NOTARY_KEY` (App Store Connect API `.p8` key in base64), `MM_NOTARY_KEY_ID` and `MM_NOTARY_ISSUER`, the DMG is also notarized and opens without any warning.
 
 ## Structure
 

@@ -41,7 +41,7 @@ EOF
   -config "$TMP/cert.cnf" -keyout "$TMP/key.pem" -out "$TMP/cert.pem" 2>/dev/null
 /usr/bin/openssl pkcs12 -export -inkey "$TMP/key.pem" -in "$TMP/cert.pem" \
   -name "$NAME" -passout "pass:$PASS" -out "$DIR/release.p12"
-print -r -- "$PASS" > "$DIR/release.p12.password"
+print -rn -- "$PASS" > "$DIR/release.p12.password"
 chmod 600 "$DIR/release.p12" "$DIR/release.p12.password"
 
 cat <<EOF

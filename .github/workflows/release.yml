@@ -28,12 +28,29 @@ jobs:
       - name: Release build
         run: scripts/build.sh release
 
-      - name: Package
+      - name: Package (Apple Silicon)
         run: |
           ZIP="MuscleMemory-$MM_VERSION-arm64.zip"
+          lipo -archs build/MuscleMemory.app/Contents/MacOS/MuscleMemory
           ditto -c -k --keepParent build/MuscleMemory.app "$ZIP"
           shasum -a 256 "$ZIP" > "$ZIP.sha256"
           plutil -p build/MuscleMemory.app/Contents/Info.plist | grep -E 'CFBundle(ShortVersionString|Version)'
+          codesign -dv build/MuscleMemory.app
+
+      - name: Tests (Intel, via Rosetta)
+        run: |
+          /usr/bin/pgrep -q oahd || sudo softwareupdate --install-rosetta --agree-to-license
+          MM_ARCH=x86_64 scripts/build.sh test
+
+      - name: Release build (Intel)
+        run: MM_ARCH=x86_64 scripts/build.sh release
+
+      - name: Package (Intel)
+        run: |
+          ZIP="MuscleMemory-$MM_VERSION-x86_64.zip"
+          lipo -archs build/MuscleMemory.app/Contents/MacOS/MuscleMemory
+          ditto -c -k --keepParent build/MuscleMemory.app "$ZIP"
+          shasum -a 256 "$ZIP" > "$ZIP.sha256"
           codesign -dv build/MuscleMemory.app
 
       - name: Publish

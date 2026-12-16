@@ -5,6 +5,9 @@
 #   scripts/build.sh release    compila otimizado
 #   scripts/build.sh test       compila e roda os testes
 #
+# MM_ARCH escolhe a arquitetura (padrão arm64). Build para Mac Intel:
+#   MM_ARCH=x86_64 scripts/build.sh release
+#
 # Saídas: build/mtspike, build/run-tests, build/MuscleMemory.app
 set -euo pipefail
 
@@ -12,6 +15,7 @@ ROOT="${0:A:h:h}"
 cd "$ROOT"
 
 MODE="${1:-debug}"
+ARCH="${MM_ARCH:-arm64}"
 OUT="$ROOT/build"
 OBJ="$OUT/obj"
 MOD="$OUT/modules"
@@ -20,7 +24,7 @@ mkdir -p "$OBJ" "$MOD"
 OPT=(-Onone -g)
 [[ "$MODE" == "release" ]] && OPT=(-O)
 
-SWIFTC=(swiftc -target arm64-apple-macos14.0 -swift-version 5 "${OPT[@]}" -I Sources/CMultitouch/include -I "$MOD" -L "$OUT")
+SWIFTC=(swiftc -target "$ARCH-apple-macos14.0" -swift-version 5 "${OPT[@]}" -I Sources/CMultitouch/include -I "$MOD" -L "$OUT")
 
 # Alguns Command Line Tools deixam um module.modulemap antigo ao lado do
 # bridging.modulemap, e aí até `import Foundation` falha ("redefinition of
@@ -37,7 +41,7 @@ EOF
 fi
 
 echo "→ CMultitouch"
-clang -c -O2 -arch arm64 -mmacosx-version-min=14.0 -I Sources/CMultitouch/include \
+clang -c -O2 -arch "$ARCH" -mmacosx-version-min=14.0 -I Sources/CMultitouch/include \
   Sources/CMultitouch/CMultitouch.c -o "$OBJ/CMultitouch.o"
 
 lib() { # lib <Modulo>

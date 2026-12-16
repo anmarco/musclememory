@@ -58,7 +58,7 @@ Ideias de outros costumes, cada um como um módulo que dá para ligar e desligar
 
 ## Instalação
 
-Baixe o `MuscleMemory-X.Y.Z-arm64.zip` em [Releases](https://github.com/anmarco/musclememory/releases) (Apple Silicon, macOS 14+), descompacte e mova o app para `/Applications`.
+Baixe em [Releases](https://github.com/anmarco/musclememory/releases) o `MuscleMemory-X.Y.Z-arm64.zip` (Apple Silicon) ou o `MuscleMemory-X.Y.Z-x86_64.zip` (Intel); os dois pedem macOS 14+. Descompacte e mova o app para `/Applications`.
 
 O app não é notarizado pela Apple (assinatura ad-hoc), então o macOS o bloqueia na primeira vez. Tire a marca de quarentena:
 
@@ -76,6 +76,7 @@ Precisa só dos Command Line Tools. Não usa SwiftPM nem Xcode.
 scripts/make-signing-cert.sh   # uma vez: certificado local para assinar o app
 scripts/build.sh               # compila em build/ (use "release" para otimizar)
 scripts/build.sh test          # roda os testes e confere as traduções
+MM_ARCH=x86_64 scripts/build.sh release   # build para Intel
 open build/MuscleMemory.app
 ```
 
@@ -93,7 +94,7 @@ A `main` só recebe mudanças por pull request, e o CI (build, testes e conferê
 git tag v0.2.0 && git push origin v0.2.0
 ```
 
-O workflow de release compila o app com essa versão e publica o zip e o SHA-256 na página de Releases.
+O workflow de release compila o app com essa versão e publica os zips (Apple Silicon e Intel) e seus SHA-256 na página de Releases.
 
 ## Estrutura
 

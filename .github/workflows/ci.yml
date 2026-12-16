@@ -26,3 +26,6 @@ jobs:
 
       - name: Release build
         run: scripts/build.sh release
+
+      - name: Release build (Intel)
+        run: MM_ARCH=x86_64 scripts/build.sh release

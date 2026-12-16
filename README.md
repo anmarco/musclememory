@@ -58,7 +58,7 @@ Ideas for other habits, each as a module you can turn on and off:
 
 ## Install
 
-Download `MuscleMemory-X.Y.Z-arm64.zip` from [Releases](https://github.com/anmarco/musclememory/releases) (Apple Silicon, macOS 14+), unzip it and move the app to `/Applications`.
+Download from [Releases](https://github.com/anmarco/musclememory/releases) `MuscleMemory-X.Y.Z-arm64.zip` (Apple Silicon) or `MuscleMemory-X.Y.Z-x86_64.zip` (Intel); both need macOS 14+. Unzip it and move the app to `/Applications`.
 
 The app is not notarized by Apple (ad-hoc signature), so macOS blocks it on first launch. Remove the quarantine flag:
 
@@ -76,6 +76,7 @@ Only needs the Command Line Tools. No SwiftPM or Xcode.
 scripts/make-signing-cert.sh   # once: local certificate to sign the app
 scripts/build.sh               # builds into build/ (use "release" to optimize)
 scripts/build.sh test          # runs the tests and checks translations
+MM_ARCH=x86_64 scripts/build.sh release   # Intel build
 open build/MuscleMemory.app
 ```
 
@@ -93,7 +94,7 @@ To see what the engine decides: `/usr/bin/log stream --predicate 'subsystem == "
 git tag v0.2.0 && git push origin v0.2.0
 ```
 
-The release workflow builds the app with that version, and publishes the zip and its SHA-256 on the Releases page.
+The release workflow builds the app with that version, and publishes the zips (Apple Silicon and Intel) and their SHA-256 on the Releases page.
 
 ## Structure
 

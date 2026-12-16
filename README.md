@@ -1,78 +1,82 @@
 # MuscleMemory
 
-Os costumes do Linux no Mac, para quem trocou de sistema mas não de memória muscular.
+**English** · [Português](README.pt-BR.md)
 
-É um app de barra de menu, gratuito e open source. Cada comportamento é opinado: segue o padrão de onde você veio, sem dezenas de ajustes, e o app cuida para não brigar com o macOS.
+Linux habits on the Mac, for people who switched systems but not muscle memory.
 
-## Trackpad estilo libinput
+A free, open source menu bar app. Every behavior is opinionated: it follows the defaults of where you came from, without dozens of knobs, and the app makes sure it doesn't fight macOS.
 
-O primeiro módulo deixa o trackpad do Mac com o comportamento do Linux (libinput). Ele:
+> The app's interface is currently in Portuguese only. UI labels below are translated, with the original in parentheses.
 
-1. **Ajusta o próprio macOS** pelo assistente: desliga os gestos nativos que conflitam e oferece opções úteis para quem vem do Linux. Tem "Reverter tudo".
-2. **Implementa os toques no estilo libinput** lendo o trackpad direto pelo MultitouchSupport.framework:
+## libinput-style trackpad
 
-| Gesto | Resultado |
+The first module makes the Mac trackpad behave like Linux (libinput). It:
+
+1. **Adjusts macOS itself** through a setup assistant: turns off the native gestures that conflict and offers useful options for people coming from Linux. Includes "Revert everything" (*Reverter tudo*).
+2. **Implements libinput-style taps** by reading the trackpad directly through MultitouchSupport.framework:
+
+| Gesture | Result |
 |---|---|
-| toque | clique |
-| toque, toque | duplo clique (seleciona palavra) |
-| toque, toque, toque | triplo clique (seleciona linha) |
-| toque com 2 dedos | clique direito |
-| toque com 3 dedos | clique do meio |
-| toque, depois toque-e-arrasta | arrastar (mover texto selecionado, arquivos, janelas) |
-| toque, toque, depois toque-e-arrasta | seleção palavra por palavra |
+| tap | click |
+| tap, tap | double click (selects word) |
+| tap, tap, tap | triple click (selects line) |
+| two-finger tap | right click |
+| three-finger tap | middle click |
+| tap, then tap-and-drag | drag (move selected text, files, windows) |
+| tap, tap, then tap-and-drag | word-by-word selection |
 
-Tempos e limites seguem os padrões do libinput e não são configuráveis. As opções são as mesmas que o libinput/GNOME oferecem:
+Timings and thresholds follow libinput's defaults and are not configurable. The options are the same ones libinput/GNOME offer:
 
-- **Toque com vários dedos:** 2 dedos = direito e 3 = meio (padrão), ou o inverso.
-- **Tocar e arrastar:** ligado por padrão.
-- **Drag lock:** desligado, com tempo (300 ms) ou fixo (só solta com um novo toque).
-- **Ignorar toques enquanto digita:** 200 ms depois de uma tecla, 500 ms enquanto digita. Atalhos com ⌘, ⌃ ou ⌥ não contam.
+- **Multi-finger tap:** 2 fingers = right and 3 = middle (default), or the other way around.
+- **Tap-and-drag:** on by default.
+- **Drag lock:** off, timeout (300 ms), or sticky (released only by a new tap).
+- **Disable while typing:** 200 ms after a key press, 500 ms while typing. Shortcuts with ⌘, ⌃ or ⌥ don't count.
 
-Para não brigar com o macOS:
+To avoid fighting macOS:
 
-- Um segundo dedo durante um arrasto solta o botão na hora, então rolagem, swipes e pinça funcionam normalmente.
-- Contatos que não contam como toque: o **polegar** apoiado na faixa de baixo (15% da altura) quando há outro dedo, a **palma** nas laterais (8% da largura) ou grande demais, e dedos que já estavam **parados** quando outro encostou.
-- O assistente corrige os gestos do macOS que conflitam (tap-to-click, Pesquisar com 3 dedos, arrastos nativos e Smart Zoom). Se algum for religado, o menu avisa.
-- Enquanto o “Tocar para clicar” do macOS continuar ativo (ele só desliga de vez ao encerrar a sessão), os cliques dele são descartados para cada toque não virar dois cliques.
+- A second finger during a drag releases the button immediately, so scrolling, swipes and pinch work normally.
+- Contacts that don't count as taps: a **thumb** resting in the bottom strip (15% of the height) while another finger is down, a **palm** on the sides (8% of the width) or too large, and fingers that were already **resting** when another one landed.
+- The assistant fixes the conflicting macOS gestures (Tap to click, three-finger Look up, native dragging and Smart zoom). If any is turned back on, the menu tells you.
+- While macOS's "Tap to click" is still active (it only turns off for good after logging out), its clicks are dropped so each tap doesn't become two clicks.
 
-## Próximos passos
+## Next steps
 
-Ideias de outros costumes, cada um como um módulo que dá para ligar e desligar:
+Ideas for other habits, each as a module you can turn on and off:
 
-- colar com o clique do meio (seleção primária do X11)
-- direção de rolagem separada para mouse e trackpad
-- Alt + arrastar para mover janelas, Alt + botão direito para redimensionar
-- Home/End no início e no fim da linha
-- cedilha (ç) com `'` + `c` no US Internacional
-- Alt-Tab com todas as janelas e trocar as teclas modificadoras (vale olhar o [AltTab](https://github.com/lwouis/alt-tab-macos) e o Karabiner-Elements antes)
+- middle-click paste (X11 primary selection)
+- separate scroll direction for mouse and trackpad
+- Alt + drag to move windows, Alt + right button to resize
+- Home/End going to the start and end of the line
+- cedilla (ç) with `'` + `c` on US International
+- Alt-Tab across all windows and swapping modifier keys (worth checking [AltTab](https://github.com/lwouis/alt-tab-macos) and Karabiner-Elements first)
 
 ## Build
 
-Precisa só dos Command Line Tools. Não usa SwiftPM nem Xcode.
+Only needs the Command Line Tools. No SwiftPM or Xcode.
 
 ```sh
-scripts/make-signing-cert.sh   # uma vez: certificado local para assinar o app
-scripts/build.sh               # compila em build/ (use "release" para otimizar)
-scripts/build.sh test          # roda os testes da máquina de estados
+scripts/make-signing-cert.sh   # once: local certificate to sign the app
+scripts/build.sh               # builds into build/ (use "release" to optimize)
+scripts/build.sh test          # runs the state machine tests
 open build/MuscleMemory.app
 ```
 
-Na primeira execução o assistente abre sozinho. Dê a permissão de **Acessibilidade**, clique em **Corrigir conflitos** e encerre a sessão uma vez, para o “Tocar para clicar” do macOS desligar de vez.
+On first launch the assistant opens by itself. Grant **Accessibility** permission, click **Fix conflicts** (*Corrigir conflitos*) and log out once, so macOS's "Tap to click" turns off for good.
 
-Para ver o que o engine decide: `log stream --predicate 'subsystem == "io.github.anmarco.musclememory"'`. Em “Depurar toques”, cada contato aparece com a cor da classificação (dedo, polegar, apoiado, palma).
+To see what the engine decides: `log stream --predicate 'subsystem == "io.github.anmarco.musclememory"'`. In "Debug touches" (*Depurar toques*), each contact is drawn in the color of its classification (finger, thumb, resting, palm).
 
-`build/mtspike` imprime os toques brutos, para diagnóstico. Com `--engine`, roda o engine no terminal.
+`build/mtspike` prints raw touches, for diagnostics. With `--engine`, it runs the engine in the terminal.
 
-## Estrutura
+## Structure
 
-- `Sources/CMultitouch`: shim em C que carrega o framework privado via `dlopen`.
-- `Sources/TouchEngine`: máquina de estados (`TapStateMachine`, lógica pura e testada), emissão de eventos e event tap.
-- `Sources/SystemSettings`: ajustes do sistema usados pelo assistente.
-- `Sources/MuscleMemory`: app SwiftUI de barra de menu.
-- `Tests/`: casos da máquina de estados.
+- `Sources/CMultitouch`: C shim that loads the private framework via `dlopen`.
+- `Sources/TouchEngine`: state machine (`TapStateMachine`, pure and tested logic), event emission and event tap.
+- `Sources/SystemSettings`: system settings used by the assistant.
+- `Sources/MuscleMemory`: SwiftUI menu bar app.
+- `Tests/`: state machine cases.
 
-**Aviso:** o MultitouchSupport é privado. Um update do macOS pode quebrar a leitura dos toques; essa parte fica isolada em `MultitouchBridge.swift`.
+**Warning:** MultitouchSupport is private. A macOS update may break touch reading; that part is isolated in `MultitouchBridge.swift`.
 
-## Licença
+## License
 
-[GPL-3.0](LICENSE). O MultitouchSupport.framework vem com o macOS e entra na exceção de bibliotecas do sistema da GPL.
+[GPL-3.0](LICENSE). MultitouchSupport.framework ships with macOS and falls under the GPL's system library exception.

@@ -45,6 +45,15 @@ struct SettingsView: View {
             }
 
             Section {
+                Toggle("Colar com o botão do meio", isOn: $state.middlePasteEnabled)
+            } header: {
+                Text("Seleção primária")
+            } footer: {
+                Text("Como no Linux: selecionar texto o guarda numa seleção separada do clipboard, e o botão do meio (ou o toque com 3 dedos) cola essa seleção no campo de texto sob o cursor. Fora de campos de texto o clique do meio funciona normalmente. Alguns apps (como o VS Code) não informam a seleção ao macOS.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+
+            Section {
                 Button("Restaurar padrões") { state.resetConfig() }
                     .disabled(state.config == TapConfig())
             }

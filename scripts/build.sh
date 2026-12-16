@@ -49,9 +49,10 @@ lib() { # lib <Modulo>
 
 lib TouchEngine
 lib SystemSettings
+lib MiddlePaste
 
 echo "→ run-tests"
-"${SWIFTC[@]}" -lTouchEngine "$OBJ/CMultitouch.o" Tests/*.swift -o "$OUT/run-tests"
+"${SWIFTC[@]}" -lTouchEngine -lMiddlePaste "$OBJ/CMultitouch.o" Tests/*.swift -o "$OUT/run-tests"
 
 if [[ "$MODE" == "test" ]]; then
   "$OUT/run-tests"
@@ -65,7 +66,7 @@ echo "→ MuscleMemory.app"
 APP="$OUT/MuscleMemory.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-"${SWIFTC[@]}" -parse-as-library -lTouchEngine -lSystemSettings "$OBJ/CMultitouch.o" \
+"${SWIFTC[@]}" -parse-as-library -lTouchEngine -lSystemSettings -lMiddlePaste "$OBJ/CMultitouch.o" \
   Sources/MuscleMemory/*.swift -o "$APP/Contents/MacOS/MuscleMemory"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 

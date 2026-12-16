@@ -39,11 +39,19 @@ To avoid fighting macOS:
 - The assistant fixes the conflicting macOS gestures (Tap to click, three-finger Look up, native dragging and Smart zoom). If any is turned back on, the menu tells you.
 - While macOS's "Tap to click" is still active (it only turns off for good after logging out), its clicks are dropped so each tap doesn't become two clicks.
 
+## Middle-click paste
+
+Like X11's primary selection: selecting text (dragging, double or triple click, Shift + arrows or ⌘A) keeps it in a selection separate from the clipboard, and the middle button (or a three-finger tap) pastes it into the text field under the pointer. Turn it on and off in Settings (*Ajustes*); it's on by default, as in GNOME.
+
+- The selection is read through Accessibility, without ⌘C: selecting never touches the macOS clipboard. Apps that don't report their selection to macOS (such as VS Code) don't feed the primary selection.
+- Outside text fields (links, tabs) the middle click goes through to the app as usual.
+- Apps that already paste on middle click by themselves (iTerm2, Ghostty, kitty, Alacritty, WezTerm, XQuartz) get the click untouched.
+- Pasting inserts the text through Accessibility. Where that doesn't work (Terminal, for example), the app uses ⌘V and puts the previous clipboard contents back right after, marked as transient for clipboard managers.
+
 ## Next steps
 
 Ideas for other habits, each as a module you can turn on and off:
 
-- middle-click paste (X11 primary selection)
 - separate scroll direction for mouse and trackpad
 - Alt + drag to move windows, Alt + right button to resize
 - Home/End going to the start and end of the line
@@ -71,6 +79,7 @@ To see what the engine decides: `log stream --predicate 'subsystem == "io.github
 
 - `Sources/CMultitouch`: C shim that loads the private framework via `dlopen`.
 - `Sources/TouchEngine`: state machine (`TapStateMachine`, pure and tested logic), event emission and event tap.
+- `Sources/MiddlePaste`: middle-click paste (primary selection).
 - `Sources/SystemSettings`: system settings used by the assistant.
 - `Sources/MuscleMemory`: SwiftUI menu bar app.
 - `Tests/`: state machine cases.

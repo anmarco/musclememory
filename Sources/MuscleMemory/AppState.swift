@@ -1,4 +1,5 @@
 import AppKit
+import MiddlePaste
 import ServiceManagement
 import SystemSettings
 import TouchEngine
@@ -15,6 +16,13 @@ final class AppState: ObservableObject {
         didSet {
             UserDefaults.standard.set(enabled, forKey: "enabled")
             syncEngine()
+        }
+    }
+    /// Colar com o botão do meio (seleção primária). Independe do trackpad.
+    @Published var middlePasteEnabled: Bool {
+        didSet {
+            UserDefaults.standard.set(middlePasteEnabled, forKey: "middlePaste")
+            syncMiddlePaste()
         }
     }
     @Published var config: TapConfig {
@@ -41,6 +49,8 @@ final class AppState: ObservableObject {
     private init() {
         Self.migrateFromOldName()
         enabled = UserDefaults.standard.object(forKey: "enabled") as? Bool ?? true
+        // Ligado por padrão, como o gtk-enable-primary-paste do GNOME.
+        middlePasteEnabled = UserDefaults.standard.object(forKey: "middlePaste") as? Bool ?? true
         // O formato antigo ("tapConfig") tinha tempos e limites soltos: volta aos padrões.
         UserDefaults.standard.removeObject(forKey: "tapConfig")
         if let data = UserDefaults.standard.data(forKey: Self.configKey),
@@ -116,6 +126,19 @@ final class AppState: ObservableObject {
             statusMessage = "Desligado"
         }
         engineRunning = engine.isRunning
+        syncMiddlePaste()
+    }
+
+    func syncMiddlePaste() {
+        let paste = MiddlePaste.shared
+        if middlePasteEnabled && !paste.isRunning {
+            guard TouchEngine.hasAccessibility, paste.start() else {
+                watchForPermission()
+                return
+            }
+        } else if !middlePasteEnabled && paste.isRunning {
+            paste.stop()
+        }
     }
 
     func restartEngine() {

@@ -1,4 +1,6 @@
 import Foundation
+import CoreGraphics
+import MiddlePaste
 import TouchEngine
 
 // Harness mínimo (sem XCTest/SwiftPM): cada caso alimenta a máquina com frames
@@ -379,6 +381,38 @@ do {
     let data = try! JSONEncoder().encode(cfg)
     let back = try! JSONDecoder().decode(TapConfig.self, from: data)
     checkTrue("config: grava só as opções", back.buttonMap == .lmr && back.dragLock == .sticky && back.tapTimeout == 0.18)
+}
+
+// MARK: - Colar com o botão do meio
+
+do {
+    let p = CGPoint(x: 100, y: 100)
+    checkTrue("seleção: clique simples parado não seleciona",
+              !PrimaryRules.mouseUpMaySelect(clickState: 1, from: p, to: CGPoint(x: 101, y: 101)))
+    checkTrue("seleção: arrasto seleciona",
+              PrimaryRules.mouseUpMaySelect(clickState: 1, from: p, to: CGPoint(x: 140, y: 100)))
+    checkTrue("seleção: duplo clique seleciona", PrimaryRules.mouseUpMaySelect(clickState: 2, from: p, to: p))
+    checkTrue("seleção: triplo clique seleciona", PrimaryRules.mouseUpMaySelect(clickState: 3, from: nil, to: p))
+    checkTrue("seleção: up sem down conhecido não seleciona",
+              !PrimaryRules.mouseUpMaySelect(clickState: 1, from: nil, to: p))
+
+    checkTrue("tecla: Shift+seta", PrimaryRules.keyMaySelect(keyCode: 124, flags: .maskShift))
+    checkTrue("tecla: Shift+⌥+seta", PrimaryRules.keyMaySelect(keyCode: 123, flags: [.maskShift, .maskAlternate]))
+    checkTrue("tecla: seta sozinha não", !PrimaryRules.keyMaySelect(keyCode: 124, flags: []))
+    checkTrue("tecla: Shift+letra não", !PrimaryRules.keyMaySelect(keyCode: 0, flags: .maskShift))
+    checkTrue("tecla: ⌘A", PrimaryRules.keyMaySelect(keyCode: 0, flags: .maskCommand))
+    checkTrue("tecla: ⌘⇧A não", !PrimaryRules.keyMaySelect(keyCode: 0, flags: [.maskCommand, .maskShift]))
+
+    checkTrue("alvo: campo de texto", PrimaryRules.isTextTarget(role: "AXTextField", selectedRangeSettable: false))
+    checkTrue("alvo: Terminal (AXTextArea)", PrimaryRules.isTextTarget(role: "AXTextArea", selectedRangeSettable: false))
+    checkTrue("alvo: link não", !PrimaryRules.isTextTarget(role: "AXLink", selectedRangeSettable: false))
+    checkTrue("alvo: página web não, mesmo configurável",
+              !PrimaryRules.isTextTarget(role: "AXWebArea", selectedRangeSettable: true))
+    checkTrue("alvo: grupo editável", PrimaryRules.isTextTarget(role: "AXGroup", selectedRangeSettable: true))
+    checkTrue("app nativo: iTerm2", PrimaryRules.hasNativeMiddlePaste(bundleID: "com.googlecode.iterm2"))
+    checkTrue("app nativo: Terminal não", !PrimaryRules.hasNativeMiddlePaste(bundleID: "com.apple.Terminal"))
+    checkTrue("app nativo: sem bundle não", !PrimaryRules.hasNativeMiddlePaste(bundleID: nil))
+    checkTrue("alvo: botão não", !PrimaryRules.isTextTarget(role: "AXButton", selectedRangeSettable: false))
 }
 
 print("\(passed) ok, \(failures) falha(s)")

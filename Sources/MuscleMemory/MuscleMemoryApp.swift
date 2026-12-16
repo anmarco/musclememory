@@ -76,7 +76,7 @@ final class Windows {
         let (title, view, size): (String, AnyView, NSSize) = {
             switch kind {
             case .wizard: return ("Assistente de configuração", AnyView(WizardView()), NSSize(width: 620, height: 760))
-            case .settings: return ("Ajustes", AnyView(SettingsView()), NSSize(width: 480, height: 480))
+            case .settings: return ("Ajustes", AnyView(SettingsView()), NSSize(width: 480, height: 620))
             case .debug: return ("Depurar toques", AnyView(DebugView()), NSSize(width: 560, height: 560))
             }
         }()

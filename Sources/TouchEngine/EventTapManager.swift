@@ -106,8 +106,12 @@ final class EventTapManager {
         }
     }
 
+    /// Postado por algum módulo do app: todas as marcas começam com "MM"
+    /// (`EventEmitter.marker`, `MiddlePaste.marker`). Sem isso, o clique que o
+    /// colar com o botão do meio posta logo depois de um toque seria tomado
+    /// pelo tap-to-click do macOS e descartado.
     private func isOurs(_ event: CGEvent) -> Bool {
-        event.getIntegerValueField(.eventSourceUserData) == EventEmitter.marker
+        event.getIntegerValueField(.eventSourceUserData) >> 16 == EventEmitter.marker >> 16
     }
 
     private static func upType(for down: CGEventType) -> CGEventType {

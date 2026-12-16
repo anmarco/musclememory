@@ -37,11 +37,19 @@ Para não brigar com o macOS:
 - O assistente corrige os gestos do macOS que conflitam (tap-to-click, Pesquisar com 3 dedos, arrastos nativos e Smart Zoom). Se algum for religado, o menu avisa.
 - Enquanto o “Tocar para clicar” do macOS continuar ativo (ele só desliga de vez ao encerrar a sessão), os cliques dele são descartados para cada toque não virar dois cliques.
 
+## Colar com o botão do meio
+
+Como a seleção primária do X11: selecionar texto (arrastando, com duplo ou triplo clique, Shift + setas ou ⌘A) o guarda numa seleção separada do clipboard, e o botão do meio (ou o toque com 3 dedos) cola essa seleção no campo de texto sob o cursor. Liga e desliga em Ajustes; vem ligado, como no GNOME.
+
+- A seleção é lida pela Acessibilidade, sem ⌘C: o clipboard do macOS não é tocado ao selecionar. Apps que não informam a seleção ao macOS (como o VS Code) não alimentam a seleção primária.
+- Fora de campos de texto (links, abas) o clique do meio segue normal para o app.
+- Apps que já colam com o botão do meio sozinhos (iTerm2, Ghostty, kitty, Alacritty, WezTerm, XQuartz) recebem o clique sem interferência.
+- Para colar, o texto é inserido pela Acessibilidade. Onde isso não funciona (Terminal, por exemplo), o app usa ⌘V e devolve o conteúdo anterior do clipboard logo em seguida, marcado como transitório para gerenciadores de clipboard.
+
 ## Próximos passos
 
 Ideias de outros costumes, cada um como um módulo que dá para ligar e desligar:
 
-- colar com o clique do meio (seleção primária do X11)
 - direção de rolagem separada para mouse e trackpad
 - Alt + arrastar para mover janelas, Alt + botão direito para redimensionar
 - Home/End no início e no fim da linha
@@ -69,6 +77,7 @@ Para ver o que o engine decide: `log stream --predicate 'subsystem == "io.github
 
 - `Sources/CMultitouch`: shim em C que carrega o framework privado via `dlopen`.
 - `Sources/TouchEngine`: máquina de estados (`TapStateMachine`, lógica pura e testada), emissão de eventos e event tap.
+- `Sources/MiddlePaste`: colar com o botão do meio (seleção primária).
 - `Sources/SystemSettings`: ajustes do sistema usados pelo assistente.
 - `Sources/MuscleMemory`: app SwiftUI de barra de menu.
 - `Tests/`: casos da máquina de estados.

@@ -54,6 +54,15 @@ struct SettingsView: View {
             }
 
             Section {
+                Toggle("Calendário ao clicar no relógio", isOn: $state.clockCalendarEnabled)
+            } header: {
+                Text("Relógio")
+            } footer: {
+                Text("Como no Linux: clicar no relógio da barra de menus desce um calendário. A Central de Notificações continua em ⌥ + clique no relógio e no gesto de 2 dedos a partir da borda direita do trackpad.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+
+            Section {
                 Button("Restaurar padrões") { state.resetConfig() }
                     .disabled(state.config == TapConfig())
             }

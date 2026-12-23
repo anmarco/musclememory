@@ -1,4 +1,5 @@
 import Foundation
+import ClockCalendar
 import CoreGraphics
 import MiddlePaste
 import TouchEngine
@@ -419,6 +420,53 @@ do {
     checkTrue("app nativo: iTerm2", PrimaryRules.hasNativeMiddlePaste(bundleID: "com.googlecode.iterm2"))
     checkTrue("app nativo: Terminal não", !PrimaryRules.hasNativeMiddlePaste(bundleID: "com.apple.Terminal"))
     checkTrue("app nativo: sem bundle não", !PrimaryRules.hasNativeMiddlePaste(bundleID: nil))
+}
+
+// MARK: - Calendário no relógio
+
+do {
+    checkTrue("relógio: identificador", ClockRules.isClock(identifier: "com.apple.menuextra.clock"))
+    checkTrue("relógio: Central de Controle não", !ClockRules.isClock(identifier: "com.apple.menuextra.controlcenter"))
+    checkTrue("relógio: sem identificador não", !ClockRules.isClock(identifier: nil))
+
+    checkTrue("relógio: clique abre o painel", ClockRules.action(flags: []) == .togglePanel)
+    checkTrue("relógio: Caps Lock não conta", ClockRules.action(flags: .maskAlphaShift) == .togglePanel)
+    checkTrue("relógio: ⌥ abre a Central", ClockRules.action(flags: .maskAlternate) == .notificationCenter)
+    checkTrue("relógio: ⌘ passa", ClockRules.action(flags: .maskCommand) == .passThrough)
+    checkTrue("relógio: ⌃ passa", ClockRules.action(flags: .maskControl) == .passThrough)
+    checkTrue("relógio: ⌥⌘ passa", ClockRules.action(flags: [.maskAlternate, .maskCommand]) == .passThrough)
+
+    var cal = Calendar(identifier: .gregorian)
+    // Com horário de verão, para pegar conta feita em segundos.
+    cal.timeZone = TimeZone(identifier: "America/New_York")!
+    func date(_ y: Int, _ m: Int, _ d: Int) -> Date { cal.date(from: DateComponents(year: y, month: m, day: d, hour: 12))! }
+    func ymd(_ d: Date?) -> String {
+        guard let d else { return "nil" }
+        let c = cal.dateComponents([.year, .month, .day], from: d)
+        return "\(c.year!)-\(c.month!)-\(c.day!)"
+    }
+
+    cal.firstWeekday = 1
+    var days = MonthGrid.days(ofMonth: date(2026, 12, 23), calendar: cal)
+    checkTrue("mês: 42 dias", days.count == 42)
+    checkTrue("mês: semana no domingo", ymd(days.first) == "2026-11-29")
+    checkTrue("mês: vira o ano", ymd(days.last) == "2027-1-9")
+    cal.firstWeekday = 2
+    days = MonthGrid.days(ofMonth: date(2026, 12, 23), calendar: cal)
+    checkTrue("mês: semana na segunda", ymd(days.first) == "2026-11-30")
+    // 1/11/2026 é domingo: com a semana na segunda, é o último da primeira linha.
+    days = MonthGrid.days(ofMonth: date(2026, 11, 10), calendar: cal)
+    checkTrue("mês: dia 1 no fim da linha", ymd(days[6]) == "2026-11-1")
+    checkTrue("mês: dias sem repetição no horário de verão", Set(days.map { ymd($0) }).count == 42)
+    days = MonthGrid.days(ofMonth: date(2028, 2, 10), calendar: cal)
+    checkTrue("mês: fevereiro bissexto", days.contains { ymd($0) == "2028-2-29" })
+
+    checkTrue("mês: próximo vira o ano", ymd(MonthGrid.month(date(2026, 12, 31), offsetBy: 1, calendar: cal)) == "2027-1-1")
+    checkTrue("mês: anterior a partir do dia 31", ymd(MonthGrid.month(date(2027, 3, 31), offsetBy: -1, calendar: cal)) == "2027-2-1")
+
+    let names = ["D", "S", "T", "Q", "Q", "S", "Sáb"]
+    checkTrue("dias: domingo primeiro", MonthGrid.weekdays(names, firstWeekday: 1) == names)
+    checkTrue("dias: segunda primeiro", MonthGrid.weekdays(names, firstWeekday: 2) == ["S", "T", "Q", "Q", "S", "Sáb", "D"])
 }
 
 print("\(passed) ok, \(failures) falha(s)")

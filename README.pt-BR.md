@@ -46,6 +46,15 @@ Como a seleção primária do X11: selecionar texto (arrastando, com duplo ou tr
 - Apps que já colam com o botão do meio sozinhos (iTerm2, Ghostty, kitty, Alacritty, WezTerm, XQuartz) recebem o clique sem interferência.
 - Para colar, o texto é inserido pela Acessibilidade. Onde isso não funciona (Terminal, por exemplo), o app usa ⌘V e devolve o conteúdo anterior do clipboard logo em seguida, marcado como transitório para gerenciadores de clipboard.
 
+## Calendário no relógio
+
+Como no GNOME, KDE e Cinnamon: clicar no relógio da barra de menus desce um calendário com o mês atual, setas para trocar de mês e um botão para abrir o app Calendário. Dá para ligar e desligar nos Ajustes; vem ligado.
+
+- O clique deixa de abrir a Central de Notificações. Para ela, use **⌥ + clique** no relógio ou deslize 2 dedos a partir da borda direita do trackpad.
+- Fecha com outro clique no relógio, clique fora ou Esc.
+- Não mostra eventos, então não precisa da permissão de Calendário.
+- O relógio é achado pela Acessibilidade. Se uma versão do macOS não deixar o app reconhecê-lo, o clique funciona como sempre.
+
 ## Próximos passos
 
 Ideias de outros costumes, cada um como um módulo que dá para ligar e desligar:
@@ -101,6 +110,7 @@ A assinatura usa um certificado fixo, para o macOS manter a permissão de Acessi
 - `Sources/CMultitouch`: shim em C que carrega o framework privado via `dlopen`.
 - `Sources/TouchEngine`: máquina de estados (`TapStateMachine`, lógica pura e testada), emissão de eventos e event tap.
 - `Sources/MiddlePaste`: colar com o botão do meio (seleção primária).
+- `Sources/ClockCalendar`: clique no relógio e os dias do calendário.
 - `Sources/SystemSettings`: ajustes do sistema usados pelo assistente.
 - `Sources/MuscleMemory`: app SwiftUI de barra de menu.
 - `Resources/*.lproj`: traduções. Os textos da interface ficam em português no código e servem de chave; `scripts/check-strings.py` confere que cada um tem tradução em inglês.

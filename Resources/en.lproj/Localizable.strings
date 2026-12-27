@@ -76,3 +76,10 @@
 "Igual ao “clickfinger” do Linux: apertar o trackpad com 2 dedos abre o menu de contexto." = "Same as Linux “clickfinger”: pressing the trackpad with two fingers opens the context menu.";
 "Desligar o Force Click" = "Turn off Force Click";
 "Apertar com mais força abre “Pesquisar” ou a pré-visualização. Isso não existe no Linux e dispara sem querer quando você clica firme." = "Pressing harder opens “Look up” or a preview. That doesn’t exist on Linux and fires by accident when you click firmly.";
+"Calendário ao clicar no relógio" = "Calendar when clicking the clock";
+"Relógio" = "Clock";
+"Como no Linux: clicar no relógio da barra de menus desce um calendário. A Central de Notificações continua em ⌥ + clique no relógio e no gesto de 2 dedos a partir da borda direita do trackpad." = "As on Linux: clicking the menu bar clock drops down a calendar. Notification Center is still available with ⌥-click on the clock and by swiping with two fingers from the right edge of the trackpad.";
+"Mês anterior" = "Previous month";
+"Próximo mês" = "Next month";
+"Abrir Calendário" = "Open Calendar";
+"Para abrir a Central de Notificações, use ⌥ + clique no relógio." = "To open Notification Center, ⌥-click the clock.";

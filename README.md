@@ -46,6 +46,15 @@ Like X11's primary selection: selecting text (dragging, double or triple click, 
 - Apps that already paste on middle click by themselves (iTerm2, Ghostty, kitty, Alacritty, WezTerm, XQuartz) get the click untouched.
 - Pasting inserts the text through Accessibility. Where that doesn't work (Terminal, for example), the app uses ⌘V and puts the previous clipboard contents back right after, marked as transient for clipboard managers.
 
+## Calendar on the clock
+
+As in GNOME, KDE and Cinnamon: clicking the menu bar clock drops down a calendar with the current month, arrows to change months and a button to open the Calendar app. Turn it on and off in Settings; it's on by default.
+
+- The click no longer opens Notification Center. For that, **⌥-click** the clock or swipe with two fingers from the right edge of the trackpad.
+- It closes with another click on the clock, a click outside or Esc.
+- It doesn't show events, so it needs no Calendar permission.
+- The clock is found through Accessibility. If a macOS version doesn't let the app recognize it, the click works as usual.
+
 ## Next steps
 
 Ideas for other habits, each as a module you can turn on and off:
@@ -101,6 +110,7 @@ Signing uses a fixed certificate, so macOS keeps the Accessibility permission ac
 - `Sources/CMultitouch`: C shim that loads the private framework via `dlopen`.
 - `Sources/TouchEngine`: state machine (`TapStateMachine`, pure and tested logic), event emission and event tap.
 - `Sources/MiddlePaste`: middle-click paste (primary selection).
+- `Sources/ClockCalendar`: click on the clock and the calendar's days.
 - `Sources/SystemSettings`: system settings used by the assistant.
 - `Sources/MuscleMemory`: SwiftUI menu bar app.
 - `Resources/*.lproj`: translations. UI strings in the code are in Portuguese and serve as keys; `scripts/check-strings.py` makes sure each one has an English translation.

@@ -1,4 +1,5 @@
 import AppKit
+import ClockCalendar
 import MiddlePaste
 import ServiceManagement
 import SystemSettings
@@ -23,6 +24,13 @@ final class AppState: ObservableObject {
         didSet {
             UserDefaults.standard.set(middlePasteEnabled, forKey: "middlePaste")
             syncMiddlePaste()
+        }
+    }
+    /// Calendário ao clicar no relógio. Independe do trackpad.
+    @Published var clockCalendarEnabled: Bool {
+        didSet {
+            UserDefaults.standard.set(clockCalendarEnabled, forKey: "clockCalendar")
+            syncClockCalendar()
         }
     }
     @Published var config: TapConfig {
@@ -51,6 +59,7 @@ final class AppState: ObservableObject {
         enabled = UserDefaults.standard.object(forKey: "enabled") as? Bool ?? true
         // Ligado por padrão, como o gtk-enable-primary-paste do GNOME.
         middlePasteEnabled = UserDefaults.standard.object(forKey: "middlePaste") as? Bool ?? true
+        clockCalendarEnabled = UserDefaults.standard.object(forKey: "clockCalendar") as? Bool ?? true
         // O formato antigo ("tapConfig") tinha tempos e limites soltos: volta aos padrões.
         UserDefaults.standard.removeObject(forKey: "tapConfig")
         if let data = UserDefaults.standard.data(forKey: Self.configKey),
@@ -127,6 +136,7 @@ final class AppState: ObservableObject {
         }
         engineRunning = engine.isRunning
         syncMiddlePaste()
+        syncClockCalendar()
     }
 
     func syncMiddlePaste() {
@@ -138,6 +148,22 @@ final class AppState: ObservableObject {
             }
         } else if !middlePasteEnabled && paste.isRunning {
             paste.stop()
+        }
+    }
+
+    func syncClockCalendar() {
+        let clock = ClockClick.shared
+        if clockCalendarEnabled && !clock.isRunning {
+            clock.onClick = { frame in
+                MainActor.assumeIsolated { CalendarPanel.shared.toggle(below: frame) }
+            }
+            guard TouchEngine.hasAccessibility, clock.start() else {
+                watchForPermission()
+                return
+            }
+        } else if !clockCalendarEnabled && clock.isRunning {
+            clock.stop()
+            CalendarPanel.shared.close()
         }
     }
 
